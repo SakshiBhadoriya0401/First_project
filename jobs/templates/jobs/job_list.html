@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Dashboard</title>
+
+<style>
+
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:#f4f6f9;
+    padding:40px;
+}
+
+/* Container */
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+/* Headings */
+h2{
+    color:#333;
+    margin-bottom:15px;
+    padding-bottom:5px;
+}
+
+h3{
+    color:#333;
+    margin-bottom:8px;
+}
+
+/* User info card */
+.user-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom:30px;
+}
+
+.user-card p{
+    margin-bottom:10px;
+    color:#555;
+}
+
+.user-card button{
+    background:#007BFF;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.user-card button:hover{
+    background:#0056b3;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Job card */
+.job-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+.job-card p{
+    margin-bottom:8px;
+    color:#555;
+}
+
+.job-card button{
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.job-card button:hover{
+    background:#218838;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- User Info -->
+<div class="user-card">
+<h2>User Information</h2>
+<p><strong>Username:</strong> {{ request.user.first_name }}</p>
+<p><strong>Email:</strong> {{ request.user.email }}</p>
+<a href="{% url 'my_applications' %}"><button>View My Applications</button></a>
+</div>
+
+<!-- Available Jobs -->
+<h2>Available Jobs</h2>
+
+{% for job in jobs %}
+<div class="job-card">
+<h3>{{ job.title }}</h3>
+<p><strong>Budget:</strong> {{ job.budget }}</p>
+<p><strong>Deadline:</strong> {{ job.deadline }}</p>
+<a href="{% url 'job_detail' job.id %}"><button>View Job</button></a>
+</div>
+{% empty %}
+<p style="text-align:center; color:#777; margin-top:20px;">No jobs available at the moment.</p>
+{% endfor %}
+<div style="text-align:center; margin-top:30px;">
+    <a href="{% url 'logout' %}">
+        <button style="
+            background:#343a40;
+            color:white;
+            border:none;
+            padding:10px 22px;
+            border-radius:8px;
+            font-weight:600;
+            cursor:pointer;
+            font-size:15px;
+            transition:0.3s;
+        "
+        onmouseover="this.style.background='#23272b';"
+        onmouseout="this.style.background='#343a40';">
+            Logout
+        </button>
+    </a>
+</div>
+</div>
+
+</body>
+</html>

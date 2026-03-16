@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Applications</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:#f4f6f9;
+    padding:40px;
+}
+
+.container{
+    max-width:850px;
+    margin:auto;
+}
+
+h2{
+    margin-bottom:25px;
+    color:#333;
+}
+
+.app-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+.app-info{
+    margin-bottom:8px;
+    color:#555;
+}
+
+.status{
+    font-weight:600;
+    margin-top:10px;
+    padding:4px 10px;
+    border-radius:6px;
+    display:inline-block;
+    color:white;
+    font-size:14px;
+}
+
+/* Status colors */
+.status.pending{
+    background:#ffc107; /* yellow */
+    color:#212529;
+}
+
+.status.accepted{
+    background:#28a745; /* green */
+}
+
+.status.rejected{
+    background:#dc3545; /* red */
+}
+
+.actions{
+    margin-top:15px;
+    text-align:center;
+}
+
+button{
+    border:none;
+    padding:8px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:500;
+    margin-right:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.accept-btn{
+    background:#28a745;
+    color:white;
+}
+
+.accept-btn:hover{
+    background:#218838;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+
+.reject-btn{
+    background:#dc3545;
+    color:white;
+}
+
+.reject-btn:hover{
+    background:#b52a37;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+
+.logout-btn{
+    background:#343a40; /* professional dark */
+    color:white;
+    margin-top:25px;
+}
+
+.logout-btn:hover{
+    background:#23272b;
+}
+
+.no-app{
+    text-align:center;
+    color:#777;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Applications for {{ job.title }}</h2>
+
+{% for app in applications %}
+
+<div class="app-card">
+
+    <div class="app-info"><strong>Freelancer:</strong> {{ app.user.email }}</div>
+    <div class="app-info"><strong>Proposal:</strong> {{ app.proposal_text }}</div>
+    <div class="app-info"><strong>Expected Price:</strong> {{ app.Expected_price }}</div>
+
+    <div class="status {% if app.status == 'pending' %}pending{% elif app.status == 'accepted' %}accepted{% elif app.status == 'rejected' %}rejected{% endif %}">
+        {{ app.status|capfirst }}
+    </div>
+
+    {% if app.status == "pending" %}
+    <div class="actions">
+        <a href="{% url 'accept_application' app.id %}"><button class="accept-btn">Accept</button></a>
+        <a href="{% url 'reject_application' app.id %}"><button class="reject-btn">Reject</button></a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% empty %}
+<p class="no-app">No applications yet.</p>
+{% endfor %}
+
+<!-- Logout button -->
+<div class="actions">
+    <a href="{% url 'logout' %}">
+        <button class="logout-btn">Logout</button>
+    </a>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Applications</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:#f4f6f9;
+    padding:40px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h2{
+    color:#333;
+    margin-bottom:25px;
+}
+
+.application-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom:20px;
+}
+
+.application-card h3{
+    margin-bottom:10px;
+    color:#333;
+}
+
+.application-card p{
+    margin-bottom:8px;
+    color:#555;
+}
+
+.status-badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:6px;
+    font-weight:600;
+    font-size:14px;
+    color:white;
+}
+
+.status-accepted{
+    background:#28a745; /* green */
+}
+
+.status-rejected{
+    background:#dc3545; /* red */
+}
+
+.status-pending{
+    background:#fd7e14; /* orange */
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>My Applications</h2>
+
+{% for application in applications %}
+<div class="application-card">
+<h3>{{ application.job.title }}</h3>
+<p><strong>Proposal:</strong> {{ application.proposal_text }}</p>
+<p><strong>Expected Price:</strong> {{ application.Expected_price }}</p>
+<p>
+    <strong>Status:</strong>
+    {% if application.status == 'accepted' %}
+        <span class="status-badge status-accepted">Accepted</span>
+    {% elif application.status == 'rejected' %}
+        <span class="status-badge status-rejected">Rejected</span>
+    {% else %}
+        <span class="status-badge status-pending">Pending</span>
+    {% endif %}
+</p>
+<p><strong>Applied On:</strong> {{ application.created_at }}</p>
+</div>
+{% empty %}
+<p style="text-align:center; color:#777; margin-top:20px;">You have not applied to any jobs yet.</p>
+{% endfor %}
+
+<div style="text-align:center; margin-top:30px;">
+    <a href="{% url 'logout' %}">
+        <button style="
+            background:#343a40;
+            color:white;
+            border:none;
+            padding:10px 22px;
+            border-radius:8px;
+            font-weight:600;
+            cursor:pointer;
+            font-size:15px;
+            transition:0.3s;
+        "
+        onmouseover="this.style.background='#23272b';"
+        onmouseout="this.style.background='#343a40';">
+            Logout
+        </button>
+    </a>
+</div>
+</div>
+
+</body>
+</html>
