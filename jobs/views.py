@@ -3,7 +3,6 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
 from .models import Job, Application
 from .forms import JobForm, ApplicationForm # MAIN: added main branch comment
-from .forms import JobForm, ApplicationForm # FEATURE: added feature branch comment
 
 @login_required
 def create_job(request):
