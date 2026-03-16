@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
 from .models import Job, Application
-from .forms import JobForm, ApplicationForm
+from .forms import JobForm, ApplicationForm # MAIN: added main branch comment
 
 @login_required
 def create_job(request):
